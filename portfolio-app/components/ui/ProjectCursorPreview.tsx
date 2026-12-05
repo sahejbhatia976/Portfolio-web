@@ -53,6 +53,33 @@ export function PreviewVisual({ kind }: { kind: ProjectPreviewKind }) {
     );
   }
 
+  if (kind === 'forge') {
+    return (
+      <div className="p-3 flex flex-col gap-2">
+        <div className="flex items-center justify-between text-[10px]" style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-muted)' }}>
+          <span>FORGE · FASTAPI</span>
+          <span style={{ color: '#ff6a00' }}>● 8 KB MODULES</span>
+        </div>
+        <div className="grid grid-cols-3 gap-1.5">
+          {[
+            ['API', 'REST'],
+            ['UI', 'STREAMLIT'],
+            ['MODE', 'XP + QUIZ'],
+          ].map(([k, v]) => (
+            <div
+              key={k}
+              className="rounded px-2 py-1.5"
+              style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)' }}
+            >
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', color: 'var(--color-text-muted)' }}>{k}</div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--color-text-primary)' }}>{v}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   if (kind === 'automl') {
     return (
       <div className="p-3 flex flex-col gap-2">
@@ -109,7 +136,6 @@ export function ProjectCursorPreview({ project, x, y, visible }: ProjectCursorPr
     ? `${basePath}${project.previewImage}`
     : project.previewImage;
 
-  // Keep popover inside narrow and wide viewport edges
   const width = 264;
   const maxLeft = typeof window !== 'undefined' ? Math.max(8, window.innerWidth - width - 12) : x + 16;
   const maxTop = typeof window !== 'undefined' ? Math.max(8, window.innerHeight - 190) : y + 16;

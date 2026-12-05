@@ -32,7 +32,7 @@ export const stack: StackCategory[] = [
       { name: 'OpenRouter & Local Ollama',    emoji: '🧠' },
       { name: 'RAG & AI Agents',              emoji: '✨' },
       { name: 'Scikit-learn & AutoML',        emoji: '🤖' },
-      { name: 'Streamlit & Visualization',    emoji: '📊' },
+      { name: 'FastAPI & Streamlit',          emoji: '📊' },
     ],
   },
   {

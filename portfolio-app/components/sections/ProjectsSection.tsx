@@ -74,7 +74,7 @@ export function ProjectsSection() {
         style={{ gridTemplateColumns: 'repeat(12, 1fr)' }}
       >
         {projects.map((project, idx) => {
-          const isLarge = project.size === '7';
+          const isLarge = project.size === '7' || project.size === '12';
           const num = String(idx + 1).padStart(2, '0');
 
           return (

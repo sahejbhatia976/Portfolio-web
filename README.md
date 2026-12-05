@@ -31,8 +31,9 @@ An editorial, strict dark-mode developer portfolio featuring luminous mouse-trac
 - **Projects Grid with Cursor Preview & Direct Linking (`ProjectsSection.tsx`)**: Asymmetric 12-column bento grid showcasing:
   1. **Enterprise Car Rental & Fleet Platform** (`PHP 8.x`, `MySQL`, `Google OAuth 2.0`, `Razorpay`, `OpenRouter RAG`)
   2. **PromptCut Studio Pro** (`Electron`, `React`, `TypeScript`, `FFmpeg`, `Remotion`)
-  3. **ML Insight Hub** (`Python`, `Pandas`, `Scikit-learn`, `Streamlit`)
-  4. **Jarvis** (`Python`, `OpenCV`, `MediaPipe`)
+  3. **[FORGE — AI Fitness Coach](https://github.com/sahejbhatia976/FORGE-CHATBOT)** (`Python`, `FastAPI`, `Streamlit`, `Pydantic`)
+  4. **ML Insight Hub** (`Python`, `Pandas`, `Scikit-learn`, `Streamlit`)
+  5. **Jarvis** (`Python`, `OpenCV`, `MediaPipe`)
   Includes a viewport-clamped floating cursor preview popover on hover, detail modal on click, and direct linking support (`href`).
 - **Experience, Stack & Credentials**:
   - **Experience:** Founder @ Synaaptiz.ai, Web Development Intern @ Insphere Solutions Pvt. Ltd., Business Development Specialist Intern @ Younity.in, Video Editor @ GROW PARTNER.

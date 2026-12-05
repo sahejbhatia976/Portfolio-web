@@ -1,6 +1,6 @@
 export type ProjectCategory = 'mern' | 'python' | 'ai' | 'automation' | 'default';
 
-export type ProjectPreviewKind = 'fleet' | 'video' | 'automl' | 'gesture';
+export type ProjectPreviewKind = 'fleet' | 'video' | 'automl' | 'gesture' | 'forge';
 
 export interface TechTag {
   label:    string;
@@ -69,6 +69,27 @@ export const projects: Project[] = [
     ],
   },
   {
+    id:             'forge-chatbot',
+    title:          'FORGE — AI Fitness Coach',
+    description:    'Stateful, gamified fitness coaching platform with a 6-step onboarding flow, 8-module knowledge base, physique analyzer, comparison tables, quizzes, and XP progression.',
+    year:           '2026',
+    size:           '7',
+    href:           'https://github.com/sahejbhatia976/FORGE-CHATBOT',
+    previewKind:    'forge',
+    previewTagline: 'FastAPI · Pydantic v2 · Streamlit · State Machine',
+    highlights: [
+      'Stateful SynaaptizCoach engine managing 6-step goal, diet, and physique onboarding',
+      'FastAPI REST endpoints (/api/health, /api/chat, /api/session) with Pydantic v2 validation',
+      'Dark-themed Streamlit chat UI with live XP progress bar, quizzes, and comparison tables',
+    ],
+    tags: [
+      { label: 'Python',    category: 'python' },
+      { label: 'FastAPI',   category: 'python' },
+      { label: 'Streamlit', category: 'python' },
+      { label: 'Pydantic',  category: 'ai'     },
+    ],
+  },
+  {
     id:             'ml-insight',
     title:          'ML Insight Hub',
     description:    'Streamlit Auto-EDA & AutoML platform with CSV upload, interactive visualizations, multi-model leaderboard, and dedicated HR Attrition & Banking Loan dashboards.',
@@ -93,7 +114,7 @@ export const projects: Project[] = [
     title:          'Jarvis',
     description:    'Real-time hand gesture control system for desktop navigation and system automation.',
     year:           '2024',
-    size:           '7',
+    size:           '12',
     previewKind:    'gesture',
     previewTagline: 'Computer Vision · Landmark Tracking',
     highlights: [
