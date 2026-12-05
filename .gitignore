@@ -1,0 +1,19 @@
+# Dependencies & build artifacts
+node_modules/
+portfolio-app/node_modules/
+portfolio-app/.next/
+portfolio-app/out/
+portfolio-app/coverage/
+
+# Local AI agent skill files
+.agents/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Env & TypeScript caches
+.env*
+*.tsbuildinfo
+portfolio-app/next-env.d.ts

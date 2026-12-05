@@ -1,0 +1,403 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════
+   LUMINOUS DARK — Design Token System
+   Portfolio: Sahej Bhatia · Synaaptiz.ai
+   ═══════════════════════════════════════════════════════════ */
+
+@layer base {
+  :root {
+    /* ── Backgrounds ── */
+    --color-bg-global:    #09090B;
+    --color-bg-surface:   #121214;
+    --color-bg-elevated:  #18181B;
+    --color-bg-overlay:   #1C1C1F;
+
+    /* ── Borders ── */
+    --color-border-default: rgba(255, 255, 255, 0.05);
+    --color-border-hover:   rgba(255, 255, 255, 0.15);
+    --color-border-focus:   rgba(255, 255, 255, 0.30);
+
+    /* ── Text ── */
+    --color-text-primary:   #EDEDED;
+    --color-text-secondary: #A1A1AA;
+    --color-text-muted:     #52525B;
+    --color-text-inverted:  #09090B;
+
+    /* ── Glow / Accent ── */
+    --color-glow-white:   rgba(255, 255, 255, 0.10);
+    --color-glow-intense: rgba(255, 255, 255, 0.18);
+
+    /* ── Mouse Position (set by JS) ── */
+    --mouse-x: 50%;
+    --mouse-y: 50%;
+
+    /* ── Semantic ── */
+    --color-success: #22C55E;
+    --color-warning: #F59E0B;
+    --color-error:   #EF4444;
+    --color-info:    #3B82F6;
+
+    /* ── Tech Tag Tints ── */
+    --tag-mern:    rgba(97, 218, 251, 0.10);
+    --tag-python:  rgba(255, 212, 59,  0.10);
+    --tag-ai:      rgba(168, 85,  247, 0.10);
+    --tag-auto:    rgba(34,  197, 94,  0.10);
+    --tag-default: rgba(255, 255, 255, 0.05);
+
+    /* ── Tag Border Tints ── */
+    --tag-border-mern:    rgba(97, 218, 251, 0.25);
+    --tag-border-python:  rgba(255, 212, 59,  0.25);
+    --tag-border-ai:      rgba(168, 85,  247, 0.25);
+    --tag-border-auto:    rgba(34,  197, 94,  0.25);
+    --tag-border-default: rgba(255, 255, 255, 0.10);
+
+    /* ── Typography ── */
+    --font-playfair: 'Playfair Display';
+    --font-inter:    'Inter';
+    --font-display: var(--font-playfair), 'Newsreader', Georgia, serif;
+    --font-body:    var(--font-inter),    -apple-system, sans-serif;
+    --font-mono:    'Geist Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+    /* ── Type Scale ── */
+    --text-display:  4.5rem;
+    --text-h1:       3rem;
+    --text-h2:       2rem;
+    --text-h3:       1.375rem;
+    --text-body-lg:  1.125rem;
+    --text-body:     1rem;
+    --text-sm:       0.875rem;
+    --text-xs:       0.75rem;
+    --text-mono:     0.8rem;
+
+    /* ── Spacing (4px base unit) ── */
+    --space-1:  4px;
+    --space-2:  8px;
+    --space-3:  12px;
+    --space-4:  16px;
+    --space-5:  20px;
+    --space-6:  24px;
+    --space-8:  32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+    --space-20: 80px;
+    --space-24: 96px;
+
+    /* ── Card ── */
+    --card-padding:       var(--space-6);
+    --card-padding-lg:    var(--space-8);
+    --card-border-radius: 16px;
+    --card-border:        1px solid var(--color-border-default);
+
+    /* ── Grid ── */
+    --grid-gap:     12px;
+    --grid-max-w:   1280px;
+    --section-gap:  var(--space-20);
+
+    /* ── Shadows (glow-based) ── */
+    --shadow-glow:       0 0 40px rgba(255, 255, 255, 0.04);
+    --shadow-glow-hover: 0 0 60px rgba(255, 255, 255, 0.08);
+
+    /* ── Stack Category Accents ── */
+    --accent-mern:   rgba(97,  218, 251, 0.4);
+    --accent-ai:     rgba(168, 85,  247, 0.4);
+    --accent-auto:   rgba(34,  197, 94,  0.4);
+  }
+
+  /* ── Hard Reset ── */
+  *, *::before, *::after {
+    box-sizing:  border-box;
+    margin:      0;
+    padding:     0;
+  }
+
+  html {
+    scroll-behavior:   smooth;
+    color-scheme:      dark;
+    -webkit-font-smoothing:  antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-bg-global);
+    color:            var(--color-text-primary);
+    font-family:      var(--font-body);
+    font-size:        var(--text-body);
+    line-height:      1.65;
+    min-height:       100dvh;
+    overflow-x:       hidden;
+  }
+
+  /* ── Focus Rings (Accessibility) ── */
+  :focus-visible {
+    outline:        2px solid rgba(255, 255, 255, 0.5);
+    outline-offset: 4px;
+    border-radius:  4px;
+  }
+
+  /* ── Selection ── */
+  ::selection {
+    background: rgba(255, 255, 255, 0.15);
+    color:      var(--color-text-primary);
+  }
+
+  /* ── Scrollbar ── */
+  ::-webkit-scrollbar               { width: 6px; }
+  ::-webkit-scrollbar-track         { background: var(--color-bg-global); }
+  ::-webkit-scrollbar-thumb         { background: rgba(255,255,255,0.1); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover   { background: rgba(255,255,255,0.2); }
+
+  /* ── Mobile: tighter tokens ── */
+  @media (max-width: 640px) {
+    :root {
+      --text-display: 2.75rem;
+      --card-padding: var(--space-4);
+      --grid-gap:     8px;
+    }
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════════════════════════ */
+
+@layer utilities {
+  /* Status pulse dot */
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1;    transform: scale(1);    }
+    50%       { opacity: 0.4; transform: scale(0.85); }
+  }
+
+  /* Scroll bounce indicator */
+  @keyframes bounce-slow {
+    0%, 100% { transform: translateY(0);   }
+    50%       { transform: translateY(6px); }
+  }
+
+  /* Shimmer sweep for skeleton */
+  @keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position:  200% 0; }
+  }
+
+  .animate-pulse-dot    { animation: pulse-dot    2s ease-in-out infinite; }
+  .animate-bounce-slow  { animation: bounce-slow  2s ease-in-out infinite; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BENTO CARD — Core Component Styles
+   ═══════════════════════════════════════════════════════════ */
+
+@layer components {
+  .bento-card {
+    background:    var(--color-bg-surface);
+    border:        var(--card-border);
+    border-radius: var(--card-border-radius);
+    padding:       var(--card-padding);
+    position:      relative;
+    overflow:      hidden;
+    transition:    transform 300ms cubic-bezier(0.22,1,0.36,1),
+                   border-color 300ms ease,
+                   box-shadow 300ms ease;
+  }
+
+  /* Radial glow overlay — driven by --mouse-x / --mouse-y */
+  .bento-card::before {
+    content:        '';
+    position:       absolute;
+    inset:          0;
+    background:     radial-gradient(
+      600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      var(--color-glow-white),
+      transparent 70%
+    );
+    opacity:        0;
+    transition:     opacity 300ms ease;
+    pointer-events: none;
+    border-radius:  inherit;
+    z-index:        0;
+  }
+
+  .bento-card:hover {
+    transform:    scale(1.01);
+    border-color: var(--color-border-hover);
+    box-shadow:   var(--shadow-glow-hover);
+  }
+
+  .bento-card:hover::before {
+    opacity: 1;
+  }
+
+  /* Ensure card children sit above glow overlay */
+  .bento-card > * {
+    position: relative;
+    z-index:  1;
+  }
+
+  /* ── Mobile: disable mouse glow on touch devices ── */
+  @media (hover: none) {
+    .bento-card::before      { display: none; }
+    .bento-card:hover        { transform: none; box-shadow: none; }
+  }
+
+  /* ── Section Label ── */
+  .section-label {
+    font-family:    var(--font-mono);
+    font-size:      0.7rem;
+    color:          var(--color-text-muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display:        flex;
+    align-items:    center;
+    gap:            var(--space-3);
+  }
+
+  .section-label::after {
+    content:    '';
+    flex:       1;
+    height:     1px;
+    background: var(--color-border-default);
+  }
+
+  /* ── Tech Tag ── */
+  .tech-tag {
+    font-family:   var(--font-mono);
+    font-size:     var(--text-xs);
+    padding:       3px 10px;
+    border-radius: 6px;
+    border:        1px solid var(--color-border-default);
+    background:    var(--tag-default);
+    color:         var(--color-text-secondary);
+    display:       inline-flex;
+    align-items:   center;
+    gap:           5px;
+    white-space:   nowrap;
+    transition:    border-color 200ms ease, color 200ms ease;
+  }
+
+  .tech-tag:hover {
+    color: var(--color-text-primary);
+  }
+
+  .tech-tag.mern       { background: var(--tag-mern);   border-color: var(--tag-border-mern);   }
+  .tech-tag.python     { background: var(--tag-python);  border-color: var(--tag-border-python);  }
+  .tech-tag.ai         { background: var(--tag-ai);      border-color: var(--tag-border-ai);      }
+  .tech-tag.automation { background: var(--tag-auto);    border-color: var(--tag-border-auto);    }
+
+  /* ── Glow Button ── */
+  .glow-button {
+    background:    var(--color-bg-elevated);
+    border:        1px solid var(--color-border-hover);
+    color:         var(--color-text-primary);
+    padding:       11px 28px;
+    border-radius: 10px;
+    font-family:   var(--font-body);
+    font-size:     0.9rem;
+    font-weight:   500;
+    cursor:        pointer;
+    transition:    all 200ms ease;
+    position:      relative;
+    overflow:      hidden;
+    display:       inline-flex;
+    align-items:   center;
+    gap:           8px;
+    text-decoration: none;
+  }
+
+  .glow-button::after {
+    content:    '';
+    position:   absolute;
+    inset:      0;
+    background: radial-gradient(ellipse at center, rgba(255,255,255,0.08) 0%, transparent 70%);
+    opacity:    0;
+    transition: opacity 200ms ease;
+  }
+
+  .glow-button:hover {
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow:   0 0 20px rgba(255, 255, 255, 0.05);
+  }
+
+  .glow-button:hover::after {
+    opacity: 1;
+  }
+
+  .glow-button.ghost {
+    background:   transparent;
+    border-color: var(--color-border-default);
+    color:        var(--color-text-secondary);
+  }
+
+  .glow-button.ghost:hover {
+    border-color: var(--color-border-hover);
+    color:        var(--color-text-primary);
+  }
+
+  /* ── Status Badge ── */
+  .status-badge {
+    display:       inline-flex;
+    align-items:   center;
+    gap:           8px;
+    font-family:   var(--font-mono);
+    font-size:     0.7rem;
+    letter-spacing: 0.1em;
+    color:         var(--color-text-secondary);
+    border:        1px solid var(--color-border-default);
+    border-radius: 100px;
+    padding:       5px 12px;
+    background:    var(--color-bg-elevated);
+  }
+
+  .status-dot {
+    width:         7px;
+    height:        7px;
+    border-radius: 50%;
+    background:    var(--color-success);
+    flex-shrink:   0;
+  }
+
+  /* ── Divider ── */
+  .luminous-divider {
+    width:      100%;
+    height:     1px;
+    background: var(--color-border-default);
+  }
+
+  /* ── Experience Row ── */
+  .exp-row {
+    display:       grid;
+    grid-template-columns: 1fr auto;
+    gap:           var(--space-3);
+    padding:       var(--space-5) 0;
+    transition:    background 200ms ease;
+    border-radius: 8px;
+  }
+
+  .exp-row:first-child {
+    background:    rgba(255, 255, 255, 0.03);
+    padding-left:  var(--space-4);
+    padding-right: var(--space-4);
+    margin:        0 calc(-1 * var(--space-4));
+    border:        1px solid rgba(34, 197, 94, 0.15);
+    border-radius: 10px;
+  }
+
+  /* ── Navbar Glassmorphism ── */
+  .navbar-glass {
+    position:          fixed;
+    top:               0;
+    left:              0;
+    right:             0;
+    z-index:           50;
+    background:        rgba(9, 9, 11, 0.90);
+    backdrop-filter:   blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom:     1px solid var(--color-border-default);
+    transition:        border-color 200ms ease, background 200ms ease;
+  }
+
+  .navbar-glass.scrolled {
+    border-bottom-color: rgba(255, 255, 255, 0.10);
+  }
+}
